@@ -1,21 +1,23 @@
+
 function Achievements({ conquistas, totalAltasConcluidas }) {
   return (
     <div id="container_conquistas">
       <h2>🏆 Conquistas</h2>
 
       <ul id="conquistas">
-        {conquistas.map(c => (
+        {conquistas.map(conquista => (
           <li
-            key={c.id}
-            className={c.desbloqueada ? "desbloqueada" : ""}
+            key={conquista.id}
+            className={conquista.desbloqueada ? "desbloqueada" : ""}
           >
-            {c.desbloqueada ? "🏆" : "🔒"} {c.nome}
+            {conquista.desbloqueada ? "🏆" : "🔒"} {conquista.nome}
 
             <p style={{ fontSize: "12px" }}>
-              {c.descricao}
+              {conquista.descricao}
             </p>
 
-            {c.id === 1 && !c.desbloqueada && (
+            {/* Exibe o progresso da conquista de 10 tarefas de prioridade alta */}
+            {conquista.id === 1 && !conquista.desbloqueada && (
               <p style={{ fontSize: "12px" }}>
                 {totalAltasConcluidas}/10 concluídas
               </p>

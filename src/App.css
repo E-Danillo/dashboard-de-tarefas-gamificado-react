@@ -282,6 +282,37 @@ position: absolute;
     cursor: pointer;
 }
 
+.filtros {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+    width: 100%;
+}
+
+.filtros button {
+    background: #1e1b3a;
+    border: 1px solid #3b3270;
+    border-radius: 8px;
+    padding: 10px 16px;
+    color: #f0eaff;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filtros button:hover {
+    border-color: #a78bfa;
+}
+
+.filtros button.filtro-ativo {
+    background: #7c3aed;
+    border-color: #a78bfa;
+    box-shadow: 0 0 12px #7c3aed55;
+}
+
 /* 📱 Responsividade básica */
 @media (max-width: 768px) {
   body {

@@ -10,15 +10,24 @@ function TaskItem({
   onExcluir,
   onConcluir
 }) {
+
+  // Define o indicador visual conforme a prioridade
+  const indicadorPrioridade =
+    tarefa.prioridade === "Alta" ? "🔴" :
+    tarefa.prioridade === "Média" ? "🟠" : "🟡"
+
   return (
     <li>
       {editando ? (
         <>
+          {/* Modo de edição */}
           <input
             value={textoEditado}
-            onChange={(e) => onTextoEditado(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") onSalvarEdicao(tarefa.id)
+            onChange={e => onTextoEditado(e.target.value)}
+            onKeyDown={e => {
+              if (e.key === "Enter") {
+                onSalvarEdicao(tarefa.id)
+              }
             }}
           />
 
@@ -32,14 +41,17 @@ function TaskItem({
         </>
       ) : (
         <>
-          <span style={{
-            textDecoration: tarefa.concluida ? "line-through" : "none",
-            opacity: tarefa.concluida ? "0.6" : "1"
-          }}>
-            {tarefa.prioridade === "Alta" ? "🔴" :
-             tarefa.prioridade === "Média" ? "🟠" : "🟡"} {tarefa.texto}
+          {/* Modo de visualização */}
+          <span
+            style={{
+              textDecoration: tarefa.concluida ? "line-through" : "none",
+              opacity: tarefa.concluida ? 0.6 : 1
+            }}
+          >
+            {indicadorPrioridade} {tarefa.texto}
           </span>
 
+          {/* As ações executam funções recebidas por props */}
           <button onClick={() => onExcluir(tarefa.id)}>
             ❌
           </button>

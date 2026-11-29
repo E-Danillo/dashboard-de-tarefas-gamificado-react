@@ -1,3 +1,4 @@
+
 function TaskForm({
   formularioAberto,
   inputTexto,
@@ -8,18 +9,21 @@ function TaskForm({
   onCancelar
 }) {
   return (
+    // A classe "ativada" controla a abertura e a animação do formulário
     <div className={`div_do_formulario ${formularioAberto ? "ativada" : ""}`}>
+
+      {/* Campo controlado pelo estado do App */}
       <input
         id="input"
         type="text"
         value={inputTexto}
-        onChange={(e) => onTextoChange(e.target.value)}
+        onChange={e => onTextoChange(e.target.value)}
         placeholder="Nome da tarefa"
       />
 
       <select
         value={prioridade}
-        onChange={(e) => onPrioridadeChange(e.target.value)}
+        onChange={e => onPrioridadeChange(e.target.value)}
       >
         <option>Alta</option>
         <option>Média</option>
@@ -35,6 +39,7 @@ function TaskForm({
           Cancelar
         </button>
       </div>
+
     </div>
   )
 }

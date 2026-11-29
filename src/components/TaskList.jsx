@@ -1,4 +1,5 @@
-import TaskItem from './TaskItem'
+
+import TaskItem from "./TaskItem"
 
 function TaskList({
   listaDeTarefas,
@@ -13,6 +14,7 @@ function TaskList({
 }) {
   return (
     <ul id="lista_de_tarefas">
+      {/* Cada tarefa possui uma chave única para identificação no React */}
       {listaDeTarefas.map(tarefa => (
         <TaskItem
           key={tarefa.id}
