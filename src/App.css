@@ -33,6 +33,7 @@ body {
     width: 600px;
     display: flex;
     flex-direction: column;
+    text-align: center;
     align-items: center;
     background: rgba(255,255,255,0.05);
     border: 2px solid #7c3aed;
@@ -150,13 +151,15 @@ p {
 }
 
 #barra_nivel {
-    width: 100%;
-    max-width: 500px;
-    height: 20px;
+    width: 520px;
+    min-width: 520px;
+    flex-shrink: 0;
+    display: block;
+    height: 24px;
     background: #1e1b3a;
     border: 2px solid #7c3aed;
     border-radius: 10px;
-    margin: 5px 10px 30px 10px;
+    margin: 20px 0;
     overflow: hidden;
 }
 

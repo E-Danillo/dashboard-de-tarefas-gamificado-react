@@ -1,5 +1,9 @@
 import { useState, useEffect } from "react"
 import './App.css'
+import LevelProgress from './components/LevelProgress'
+import TaskList from './components/TaskList'
+import TaskForm from './components/TaskForm'
+import Achievements from './components/Achievements'
 import { Login } from './pages/Login'
 
 function App() {
@@ -177,87 +181,41 @@ function adicionarTarefa() {
       <div id="div-principal">
         <h1>Dashboard</h1>
 
-        <p>Nível: {calcularNivel(xp).nivel}</p>
-        <p>XP: {xp}</p>
-
-        <div id="barra_nivel">
-          <div id="barra_xp" style={{ width: calcularPorcentagem() + "%" }}></div>
-        </div>
+        <LevelProgress
+          nivel={calcularNivel(xp).nivel}
+          xp={xp}
+          porcentagem={calcularPorcentagem()}
+        />
 
         <button id="criar_nova_tarefa" onClick={() => setFormularioAberto(true)}>Nova Tarefa</button>
 
-        <div className={`div_do_formulario ${formularioAberto ? "ativada" : ""}`}>
-          <input
-            id="input"
-            type="text"
-            value={inputTexto}
-            onChange={(e) => setInputTexto(e.target.value)}
-            placeholder="Nome da tarefa"
-          />
+        <TaskForm
+          formularioAberto={formularioAberto}
+          inputTexto={inputTexto}
+          prioridade={prioridade}
+          onTextoChange={setInputTexto}
+          onPrioridadeChange={setPrioridade}
+          onAdicionar={adicionarTarefa}
+          onCancelar={() => setFormularioAberto(false)}
+        />
 
-          <select value={prioridade} onChange={(e) => setPrioridade(e.target.value)}>
-            <option>Alta</option>
-            <option>Média</option>
-            <option>Baixa</option>
-          </select>
-
-          <div id="botoes-formulario">
-            <button id="adicionar" onClick={adicionarTarefa}>Adicionar</button>
-            <button id="cancelar" onClick={() => setFormularioAberto(false)}>Cancelar</button>
-          </div>
-        </div>
-
-        <ul id="lista_de_tarefas">
-          {listaDeTarefas.map(tarefa => (
-            <li key={tarefa.id}>
-              {editandoId === tarefa.id ? (
-              <>
-                <input
-                  value={textoEditado}
-                  onChange={(e) => setTextoEditado(e.target.value)}
-                  onKeyDown={(e) => {
-                      if (e.key === "Enter") salvarEdicao(tarefa.id)
-                    }}
-                />
-                <>
-                  <button onClick={() => salvarEdicao(tarefa.id)}>Salvar</button>
-                  <button onClick={() => setEditandoId(null)}>Cancelar</button>
-                </>              </>
-            ) : (
-              <>
-                <span style={{
-                  textDecoration: tarefa.concluida ? "line-through" : "none",
-                  opacity: tarefa.concluida ? "0.6" : "1"
-                }}>
-                  {tarefa.prioridade === "Alta" ? "🔴" : tarefa.prioridade === "Média" ? "🟠" : "🟡"} {tarefa.texto}
-                </span>
-
-                <button onClick={() => excluirTarefa(tarefa.id)}>❌</button>
-                <button onClick={() => concluirTarefa(tarefa.id)} disabled={tarefa.concluida}>✅</button>
-                <button onClick={() => iniciarEdicao(tarefa)}>✏️</button>
-              </>
-            )}
-          </li>
-          ))}
-        </ul>
+        <TaskList
+            listaDeTarefas={listaDeTarefas}
+            editandoId={editandoId}
+            textoEditado={textoEditado}
+            onTextoEditado={setTextoEditado}
+            onIniciarEdicao={iniciarEdicao}
+            onSalvarEdicao={salvarEdicao}
+            onCancelarEdicao={() => setEditandoId(null)}
+            onExcluir={excluirTarefa}
+            onConcluir={concluirTarefa}
+        />
       </div>
 
-      <div id="container_conquistas">
-        <h2>🏆 Conquistas</h2>
-        <ul id="conquistas">
-          {conquistas.map(c => (
-            <li key={c.id} className={c.desbloqueada ? "desbloqueada" : ""}>
-              {c.desbloqueada ? "🏆" : "🔒"} {c.nome}
-              <p style={{ fontSize: "12px" }}>{c.descricao}</p>
-              {c.id === 1 && !c.desbloqueada && (
-                <p style={{ fontSize: "12px" }}>
-                  {totalAltasConcluidas}/10 concluídas
-                </p>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Achievements
+        conquistas={conquistas}
+        totalAltasConcluidas={totalAltasConcluidas}
+      />
 
       <div>    
         <button onClick={() => {
