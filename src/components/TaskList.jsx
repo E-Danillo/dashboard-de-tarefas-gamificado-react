@@ -1,4 +1,5 @@
 
+import { ClipboardList } from "lucide-react"
 import TaskItem from "./TaskItem"
 
 function TaskList({
@@ -14,7 +15,17 @@ function TaskList({
 }) {
   return (
     <ul id="lista_de_tarefas">
-      {/* Cada tarefa possui uma chave única para identificação no React */}
+
+      {/* Estado vazio da lista */}
+      {listaDeTarefas.length === 0 && (
+        <li className="empty-tasks">
+          <ClipboardList size={42} />
+          <strong>Nenhuma tarefa encontrada</strong>
+          <p>Crie uma tarefa ou altere os filtros.</p>
+        </li>
+      )}
+
+      {/* Renderiza cada tarefa individualmente */}
       {listaDeTarefas.map(tarefa => (
         <TaskItem
           key={tarefa.id}
@@ -29,6 +40,7 @@ function TaskList({
           onConcluir={onConcluir}
         />
       ))}
+
     </ul>
   )
 }

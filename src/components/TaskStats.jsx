@@ -1,39 +1,69 @@
 
+import {
+  ListTodo,
+  Clock,
+  CircleCheck,
+  TrendingUp
+} from "lucide-react"
+
 function TaskStats({ tarefas }) {
 
-  // Calcula as estatísticas a partir da lista original
+  // Calcula os indicadores de produtividade
   const total = tarefas.length
   const concluidas = tarefas.filter(t => t.concluida).length
   const pendentes = total - concluidas
 
-  // Evita divisão por zero quando não existem tarefas
   const taxa = total > 0
     ? Math.round((concluidas / total) * 100)
     : 0
 
+  // Configuração dos cards para evitar repetição de JSX
+  const estatisticas = [
+    {
+      titulo: "Total de tarefas",
+      valor: total,
+      icone: ListTodo,
+      classe: "stat-total"
+    },
+    {
+      titulo: "Pendentes",
+      valor: pendentes,
+      icone: Clock,
+      classe: "stat-pendentes"
+    },
+    {
+      titulo: "Concluídas",
+      valor: concluidas,
+      icone: CircleCheck,
+      classe: "stat-concluidas"
+    },
+    {
+      titulo: "Taxa de conclusão",
+      valor: `${taxa}%`,
+      icone: TrendingUp,
+      classe: "stat-taxa"
+    }
+  ]
+
   return (
     <div className="task-stats">
+      {estatisticas.map(stat => {
+        const Icone = stat.icone
 
-      <div className="stat-card">
-        <strong>{total}</strong>
-        <span>Total de tarefas</span>
-      </div>
+        return (
+          <div
+            key={stat.titulo}
+            className={`stat-card ${stat.classe}`}
+          >
+            <div className="stat-icon">
+              <Icone size={22} />
+            </div>
 
-      <div className="stat-card stat-pendentes">
-        <strong>{pendentes}</strong>
-        <span>Pendentes</span>
-      </div>
-
-      <div className="stat-card stat-concluidas">
-        <strong>{concluidas}</strong>
-        <span>Concluídas</span>
-      </div>
-
-      <div className="stat-card">
-        <strong>{taxa}%</strong>
-        <span>Taxa de conclusão</span>
-      </div>
-
+            <span>{stat.titulo}</span>
+            <strong>{stat.valor}</strong>
+          </div>
+        )
+      })}
     </div>
   )
 }

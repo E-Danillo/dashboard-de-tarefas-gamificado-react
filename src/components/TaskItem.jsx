@@ -1,4 +1,13 @@
 
+import {
+  Check,
+  Pencil,
+  Trash2,
+  CalendarDays,
+  X,
+  Save
+} from "lucide-react"
+
 function TaskItem({
   tarefa,
   editando,
@@ -11,9 +20,12 @@ function TaskItem({
   onConcluir
 }) {
 
-  const indicadorPrioridade =
-    tarefa.prioridade === "Alta" ? "🔴" :
-    tarefa.prioridade === "Média" ? "🟠" : "🟡"
+  // Classes visuais de acordo com a prioridade
+  const classesPrioridade = {
+    Alta: "prioridade-alta",
+    Média: "prioridade-media",
+    Baixa: "prioridade-baixa"
+  }
 
   // Obtém a data atual no horário local
   const agora = new Date()
@@ -24,7 +36,7 @@ function TaskItem({
     String(agora.getDate()).padStart(2, "0")
   ].join("-")
 
-  // Identifica a situação do prazo
+  // Verifica a situação do prazo
   const atrasada =
     tarefa.prazo && tarefa.prazo < hoje && !tarefa.concluida
 
@@ -36,44 +48,82 @@ function TaskItem({
     : "Sem prazo"
 
   return (
-    <li>
+    <li className={`task-item ${tarefa.concluida ? "task-completed" : ""}`}>
+
       {editando ? (
         <>
           {/* Modo de edição */}
           <input
+            aria-label="Editar nome da tarefa"
             value={textoEditado}
+            autoFocus
             onChange={e => onTextoEditado(e.target.value)}
             onKeyDown={e => {
               if (e.key === "Enter") {
                 onSalvarEdicao(tarefa.id)
               }
+
+              if (e.key === "Escape") {
+                onCancelarEdicao()
+              }
             }}
           />
 
-          <button onClick={() => onSalvarEdicao(tarefa.id)}>
-            Salvar
+          <button
+            className="action-save"
+            title="Salvar"
+            aria-label="Salvar edição"
+            onClick={() => onSalvarEdicao(tarefa.id)}
+          >
+            <Save size={18} />
           </button>
 
-          <button onClick={onCancelarEdicao}>
-            Cancelar
+          <button
+            title="Cancelar"
+            aria-label="Cancelar edição"
+            onClick={onCancelarEdicao}
+          >
+            <X size={18} />
           </button>
         </>
       ) : (
         <>
+          {/* Botão de conclusão */}
+          <button
+            className="task-check"
+            title="Concluir tarefa"
+            aria-label={
+              tarefa.concluida
+                ? "Tarefa concluída"
+                : "Concluir tarefa"
+            }
+            disabled={tarefa.concluida}
+            onClick={() => onConcluir(tarefa.id)}
+          >
+            {tarefa.concluida && <Check size={18} />}
+          </button>
+
           {/* Informações da tarefa */}
           <div className="tarefa-info">
-            <span
-              style={{
-                textDecoration: tarefa.concluida ? "line-through" : "none",
-                opacity: tarefa.concluida ? 0.6 : 1
-              }}
-            >
-              {indicadorPrioridade} {tarefa.texto}
+
+            <span className="task-name">
+              {tarefa.texto}
             </span>
 
-            <small className="tarefa-prazo">
-              📅 {dataFormatada}
-            </small>
+            <div className="task-meta">
+
+              <small
+                className={`priority-tag ${classesPrioridade[tarefa.prioridade]}`}
+              >
+                {tarefa.prioridade}
+              </small>
+
+              <small className="tarefa-prazo">
+                <CalendarDays size={14} />
+                {dataFormatada}
+              </small>
+
+            </div>
 
             {atrasada && (
               <small className="prazo-atrasado">
@@ -94,23 +144,31 @@ function TaskItem({
                 </small>
               )
             }
+
           </div>
 
-          {/* Ações da tarefa */}
-          <button onClick={() => onExcluir(tarefa.id)}>
-            ❌
-          </button>
+          {/* Ações de edição e exclusão */}
+          <div className="task-actions">
 
-          <button
-            onClick={() => onConcluir(tarefa.id)}
-            disabled={tarefa.concluida}
-          >
-            ✅
-          </button>
+            <button
+              className="action-edit"
+              title="Editar tarefa"
+              aria-label="Editar tarefa"
+              onClick={() => onIniciarEdicao(tarefa)}
+            >
+              <Pencil size={17} />
+            </button>
 
-          <button onClick={() => onIniciarEdicao(tarefa)}>
-            ✏️
-          </button>
+            <button
+              className="action-delete"
+              title="Excluir tarefa"
+              aria-label="Excluir tarefa"
+              onClick={() => onExcluir(tarefa.id)}
+            >
+              <Trash2 size={17} />
+            </button>
+
+          </div>
         </>
       )}
     </li>

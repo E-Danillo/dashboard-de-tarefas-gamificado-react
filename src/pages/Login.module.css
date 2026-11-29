@@ -1,145 +1,272 @@
-.fraseImpacto {
-  text-align: center;            
-  font-size: 1.2rem;       
-  font-weight: 600;        
-  color: #fff;             
-  text-shadow: 0 0 12px #a78bfa, 0 0 30px #7c3aed55;
+
+/* ==================== LAYOUT ==================== */
+
+.containerPrincipal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 32px 20px;
+
+    background: linear-gradient(
+        135deg,
+        #21163e,
+        #49357d,
+        #292344
+    );
 }
-
-.pNormal {
-  text-shadow: none;
-}
-
-.link {
-  color: #7c3aed;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.link:hover {
-  text-decoration: underline;
-}
-
-.icon {
-  width: 100px;     
-  height: auto;     
-  width: 100px;
-  margin: 0 auto;
-
-  background: rgba(0, 0, 0, 0.4); /* um pouquinho mais escuro */
-  box-shadow: 0 0 20px rgba(124, 58, 237, 0.6); /* glow mais forte */
-
-  border-radius: 16px;
-
-  filter: drop-shadow(0 0 10px #7c3aed);
-}
-
 .container {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  width: 100%;        
-  position: fixed;    
-  top: 0;
-  left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 420px;
+    gap: 28px;
 }
+
+/* ==================== IDENTIDADE VISUAL ==================== */
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.brandIcon {
+    display: block;
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px #7c3aed30;
+}
+
+.nomeDoSite {
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.nomeDoSite span {
+    color: var(--primary-light);
+}
+
+.fraseImpacto {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* ==================== FORMULÁRIO ==================== */
 
 .box {
-  width: 350px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: rgba(30, 27, 58, 0.8);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 0 25px rgba(124, 58, 237, 0.3);
-  border: 2px solid #7c3aed;
-  border-radius: 16px;
-  padding: 40px 30px;
-  gap: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 16px 50px #00000025;
 }
 
-.label {
-  align-self: flex-start;
-  margin-top: 10px;
+.formHeader h2 {
+    font-size: 1.4rem;
+    font-weight: 900;
 }
 
-.input {
-  background: #1e1b3a;
-  border: 2px solid #7c3aed;
-  border-radius: 8px;
-  color: #f0eaff;
-  font-family: 'Nunito', sans-serif;
-  font-size: 1rem;
-  padding: 10px 14px;
-  outline: none;
-  width: 100%;
+.formHeader p {
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
 }
 
-.input:focus {
-  border-color: #a78bfa;
-  box-shadow: 0 0 8px #7c3aed;
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
+
+.campo label {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* ==================== CAMPOS DE ENTRADA ==================== */
+
+.inputWrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 14px;
+    min-height: 48px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    transition: 0.2s ease;
+}
+
+.inputWrapper:focus-within {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px #7c3aed20;
+}
+
+.inputWrapper > svg {
+    flex-shrink: 0;
+    color: var(--text-muted);
+}
+
+.inputWrapper input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 13px 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.inputWrapper input:focus-visible {
+    outline: none;
+}
+
+.inputWrapper input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.toggleSenha {
+    display: grid;
+    place-items: center;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+}
+
+.toggleSenha:hover {
+    color: var(--primary-light);
+}
+
+/* ==================== BOTÃO DE ACESSO ==================== */
 
 .button {
-  font-family: 'Nunito', sans-serif;
-  font-weight: 700;
-  font-size: 1rem;
-  background: linear-gradient(135deg, #7c3aed, #8975c4);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 18px;
-  cursor: pointer;
-  width: 100%;
-  transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: 800;
+    font-size: 0.9rem;
 }
 
 .button:hover {
-  transform: scale(0.96);
-  filter: brightness(1.1);
+    background: #8b5cf6;
+    transform: translateY(-2px);
+}
+
+.button:active {
+    transform: translateY(0);
+}
+
+/* ==================== MENSAGENS ==================== */
+
+.erro {
+    padding: 10px 12px;
+    background: #f8717115;
+    border: 1px solid #f8717130;
+    border-radius: 8px;
+    color: var(--danger);
+    font-size: 0.8rem;
+}
+
+.demoInfo {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+.demoInfo svg {
+    flex-shrink: 0;
+    color: var(--primary-light);
 }
 
 .footer {
-  position: fixed;
-  bottom: 16px;
-  color: #a78bfa;
-  font-size: 0.75rem;
-  opacity: 0.6;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.7rem;
 }
 
-/* tablet e celular médio */
-@media (max-width: 768px) { 
+/* Identidade visual roxa do KillTheDay */
 
+.box {
+    background: rgba(37, 29, 64, 0.95);
+    border: 1px solid #8060bb;
+    box-shadow: 0 12px 40px #00000030;
 }
 
-/* celular pequeno */ 
+.inputWrapper {
+    background: #1e1733;
+    border-color: #59447d;
+}
+
+.brandIcon {
+    filter: drop-shadow(0 0 15px #a78bfa60);
+}
+
+.fraseImpacto {
+    color: #ddd6fe;
+}
+
+.footer {
+    color: #c4b5fd;
+}
+
+.button {
+    background: linear-gradient(135deg, #7c3aed, #9b72e8);
+}
+
+/* ==================== RESPONSIVIDADE ==================== */
+
 @media (max-width: 480px) {
-  html, body {
-  margin: 0;
-  }
+    .containerPrincipal {
+        padding: 24px 16px;
+    }
 
-  .container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  
-    min-height: 100dvh; 
-    width: 100%;
-  }
+    .container {
+        gap: 22px;
+    }
 
-  .fraseImpacto {
-    font-size: 1rem;
-  }
+    .brandIcon {
+        width: 75px;
+        height: 75px;
+    }
 
-  .icon {
-    width: 80px;
-  }
+    .box {
+        padding: 24px;
+        gap: 18px;
+    }
 
-  .box {
-    width: 85%;
-    padding: 25px 20px;
-  }
+    .nomeDoSite {
+        font-size: 1.9rem;
+    }
+
+    .formHeader h2 {
+        font-size: 1.2rem;
+    }
 }

@@ -7,6 +7,8 @@ import TaskList from "./components/TaskList"
 import TaskForm from "./components/TaskForm"
 import Achievements from "./components/Achievements"
 import TaskStats from "./components/TaskStats"
+import Sidebar from "./components/Sidebar"
+import { Plus } from "lucide-react"
 import { Login } from "./pages/Login"
 
 function App() {
@@ -283,104 +285,117 @@ function App() {
   }
 
 
-  // ==================== INTERFACE ====================
+
+// ==================== INTERFACE ====================
 
   return (
-    <div id="div-main">
+    <div className="app-layout">
 
-      <div id="div-principal">
-        <h1>Dashboard</h1>
+      {/* Navegação lateral */}
+      <Sidebar
+        nivel={calcularNivel(xp).nivel}
+        onLogout={() => {
+          setLogin(false)
+          localStorage.setItem("login", "false")
+        }}
+      />
 
-        {/* Progresso do jogador */}
+      <main id="div-principal" className="dashboard-content">
+
+        {/* Cabeçalho do dashboard */}
+        <header className="dashboard-header">
+          <div>
+            <h1>Visão geral</h1>
+            <p>Pequenas conquistas. Grandes evoluções.</p>
+          </div>
+
+          <button
+            id="criar_nova_tarefa"
+            onClick={() => setFormularioAberto(true)}
+          >
+            <Plus size={20} />
+            Nova tarefa
+          </button>
+        </header>
+
+        {/* Progresso e produtividade */}
         <LevelProgress
           nivel={calcularNivel(xp).nivel}
           xp={xp}
           porcentagem={calcularPorcentagem()}
         />
 
-        {/* Estatísticas de produtividade */}
         <TaskStats tarefas={listaDeTarefas} />
 
-        <button
-          id="criar_nova_tarefa"
-          onClick={() => setFormularioAberto(true)}
-        >
-          Nova Tarefa
-        </button>
+        <div className="dashboard-grid">
 
-        {/* Formulário de criação */}
-        <TaskForm
-          formularioAberto={formularioAberto}
-          inputTexto={inputTexto}
-          prioridade={prioridade}
-          prazo={prazo}
-          onPrazoChange={setPrazo}
-          onTextoChange={setInputTexto}
-          onPrioridadeChange={setPrioridade}
-          onAdicionar={adicionarTarefa}
-          onCancelar={() => setFormularioAberto(false)}
-        />
+          {/* Painel de gerenciamento de tarefas */}
+          <section className="tasks-panel">
+            <h2>Minhas tarefas</h2>
 
-        {/* Filtros de visualização */}
-        <div className="filtros">
-          {["Todas", "Pendentes", "Concluídas"].map(opcao => (
-            <button
-              key={opcao}
-              className={filtro === opcao ? "filtro-ativo" : ""}
-              onClick={() => setFiltro(opcao)}
-            >
-              {opcao}
-            </button>
-          ))}
+            <TaskForm
+              formularioAberto={formularioAberto}
+              inputTexto={inputTexto}
+              prioridade={prioridade}
+              prazo={prazo}
+              onTextoChange={setInputTexto}
+              onPrioridadeChange={setPrioridade}
+              onPrazoChange={setPrazo}
+              onAdicionar={adicionarTarefa}
+              onCancelar={() => setFormularioAberto(false)}
+            />
 
-          <div className="filtro-prioridade">
-            <label htmlFor="filtro-prioridade">Prioridade:</label>
+            {/* Filtros combinados */}
+            <div className="filtros">
+              {["Todas", "Pendentes", "Concluídas"].map(opcao => (
+                <button
+                  key={opcao}
+                  className={filtro === opcao ? "filtro-ativo" : ""}
+                  onClick={() => setFiltro(opcao)}
+                >
+                  {opcao}
+                </button>
+              ))}
 
-            <select
-              id="filtro-prioridade"
-              value={filtroPrioridade}
-              onChange={e => setFiltroPrioridade(e.target.value)}
-            >
-              <option value="Todas">Todas</option>
-              <option value="Alta">🔴 Alta</option>
-              <option value="Média">🟠 Média</option>
-              <option value="Baixa">🟡 Baixa</option>
-            </select>
-          </div>
+              <div className="filtro-prioridade">
+                <label htmlFor="filtro-prioridade">
+                  Prioridade:
+                </label>
+
+                <select
+                  id="filtro-prioridade"
+                  value={filtroPrioridade}
+                  onChange={e => setFiltroPrioridade(e.target.value)}
+                >
+                  <option value="Todas">Todas</option>
+                  <option value="Alta">Alta</option>
+                  <option value="Média">Média</option>
+                  <option value="Baixa">Baixa</option>
+                </select>
+              </div>
+            </div>
+
+            <TaskList
+              listaDeTarefas={tarefasFiltradas}
+              editandoId={editandoId}
+              textoEditado={textoEditado}
+              onTextoEditado={setTextoEditado}
+              onIniciarEdicao={iniciarEdicao}
+              onSalvarEdicao={salvarEdicao}
+              onCancelarEdicao={() => setEditandoId(null)}
+              onExcluir={excluirTarefa}
+              onConcluir={concluirTarefa}
+            />
+          </section>
+
+          {/* Painel de conquistas */}
+          <Achievements
+            conquistas={conquistas}
+            totalAltasConcluidas={totalAltasConcluidas}
+          />
+
         </div>
-
-        {/* Lista de tarefas filtradas */}
-        <TaskList
-          listaDeTarefas={tarefasFiltradas}
-          editandoId={editandoId}
-          textoEditado={textoEditado}
-          onTextoEditado={setTextoEditado}
-          onIniciarEdicao={iniciarEdicao}
-          onSalvarEdicao={salvarEdicao}
-          onCancelarEdicao={() => setEditandoId(null)}
-          onExcluir={excluirTarefa}
-          onConcluir={concluirTarefa}
-        />
-      </div>
-
-      {/* Painel de conquistas */}
-      <Achievements
-        conquistas={conquistas}
-        totalAltasConcluidas={totalAltasConcluidas}
-      />
-
-      <div>
-        <button
-          id="sair"
-          onClick={() => {
-            setLogin(false)
-            localStorage.setItem("login", "false")
-          }}
-        >
-          Sair
-        </button>
-      </div>
-
+      </main>
     </div>
   )
 }
