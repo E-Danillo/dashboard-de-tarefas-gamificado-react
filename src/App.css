@@ -398,7 +398,37 @@ position: absolute;
     color: #4ade80;
 }
 
+/* ==================== FILTRO DE PRIORIDADE ==================== */
 
+.filtro-prioridade {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 5px;
+}
+
+.filtro-prioridade label {
+    font-size: 0.9rem;
+    color: #c4b5fd;
+    font-weight: 700;
+}
+
+.filtro-prioridade select {
+    width: 160px;
+    padding: 10px;
+    background: #1e1b3a;
+    border: 1px solid #3b3270;
+    border-radius: 8px;
+    color: #f0eaff;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.filtro-prioridade select:focus {
+    outline: 2px solid #7c3aed;
+}
 
 /* 📱 Celulares menores ainda */
 @media (max-width: 480px) {

@@ -15,6 +15,7 @@ function App() {
 
   // Controle da interface e dos formulários
   const [filtro, setFiltro] = useState("Todas")
+  const [filtroPrioridade, setFiltroPrioridade] = useState("Todas")
   const [inputTexto, setInputTexto] = useState("")
   const [prioridade, setPrioridade] = useState("Alta")
   const [formularioAberto, setFormularioAberto] = useState(false)
@@ -249,12 +250,18 @@ function App() {
 
   // ==================== FILTROS ====================
 
-  // Filtra a exibição sem modificar a lista original
+  // Combina os filtros de status e prioridade
   const tarefasFiltradas = listaDeTarefas.filter(tarefa => {
-    if (filtro === "Pendentes") return !tarefa.concluida
-    if (filtro === "Concluídas") return tarefa.concluida
+    const correspondeStatus =
+      filtro === "Todas" ||
+      (filtro === "Pendentes" && !tarefa.concluida) ||
+      (filtro === "Concluídas" && tarefa.concluida)
 
-    return true
+    const correspondePrioridade =
+      filtroPrioridade === "Todas" ||
+      tarefa.prioridade === filtroPrioridade
+
+    return correspondeStatus && correspondePrioridade
   })
 
 
@@ -320,6 +327,21 @@ function App() {
               {opcao}
             </button>
           ))}
+
+          <div className="filtro-prioridade">
+            <label htmlFor="filtro-prioridade">Prioridade:</label>
+
+            <select
+              id="filtro-prioridade"
+              value={filtroPrioridade}
+              onChange={e => setFiltroPrioridade(e.target.value)}
+            >
+              <option value="Todas">Todas</option>
+              <option value="Alta">🔴 Alta</option>
+              <option value="Média">🟠 Média</option>
+              <option value="Baixa">🟡 Baixa</option>
+            </select>
+          </div>
         </div>
 
         {/* Lista de tarefas filtradas */}
