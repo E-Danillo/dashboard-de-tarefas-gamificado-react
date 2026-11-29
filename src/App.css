@@ -352,6 +352,54 @@ position: absolute;
 }
 
 
+/* ==================== ESTATÍSTICAS ==================== */
+
+.task-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 520px;
+    margin: 20px 0;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 18px 10px;
+    background: #1e1b3a;
+    border: 1px solid #3b3270;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.stat-card:hover {
+    border-color: #a78bfa;
+    transform: translateY(-3px);
+}
+
+.stat-card strong {
+    font-size: 1.8rem;
+    color: #c4b5fd;
+}
+
+.stat-card span {
+    font-size: 0.85rem;
+    color: #bcb5d9;
+}
+
+.stat-pendentes strong {
+    color: #fbbf24;
+}
+
+.stat-concluidas strong {
+    color: #4ade80;
+}
+
+
+
 /* 📱 Celulares menores ainda */
 @media (max-width: 480px) {
   h1 {

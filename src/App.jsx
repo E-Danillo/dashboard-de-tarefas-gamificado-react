@@ -6,6 +6,7 @@ import LevelProgress from "./components/LevelProgress"
 import TaskList from "./components/TaskList"
 import TaskForm from "./components/TaskForm"
 import Achievements from "./components/Achievements"
+import TaskStats from "./components/TaskStats"
 import { Login } from "./pages/Login"
 
 function App() {
@@ -286,6 +287,9 @@ function App() {
           xp={xp}
           porcentagem={calcularPorcentagem()}
         />
+
+        {/* Estatísticas de produtividade */}
+        <TaskStats tarefas={listaDeTarefas} />
 
         <button
           id="criar_nova_tarefa"
