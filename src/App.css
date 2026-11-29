@@ -430,7 +430,69 @@ position: absolute;
     outline: 2px solid #7c3aed;
 }
 
-/* 📱 Celulares menores ainda */
+
+/* ==================== PRAZOS DAS TAREFAS ==================== */
+
+.div_do_formulario.ativada {
+    max-height: 500px;
+}
+
+.campo-prazo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.campo-prazo label {
+    font-size: 0.85rem;
+    color: #c4b5fd;
+}
+
+.campo-prazo input {
+    width: 100%;
+    padding: 10px;
+    background: #1e1b3a;
+    border: 1px solid #3b3270;
+    border-radius: 8px;
+    color: #f0eaff;
+    font-family: inherit;
+    color-scheme: dark;
+}
+
+.tarefa-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    min-width: 0;
+    gap: 5px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.tarefa-prazo {
+    color: #bcb5d9;
+    font-size: 0.75rem;
+}
+
+.prazo-atrasado {
+    color: #f87171;
+    font-weight: 700;
+}
+
+.prazo-hoje {
+    color: #fbbf24;
+    font-weight: 700;
+}
+
+.prazo-valido {
+    color: #4ade80;
+    font-weight: 700;
+}
+
+/* Celulares menores ainda */
 @media (max-width: 480px) {
   h1 {
     font-size: 1.5rem;

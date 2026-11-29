@@ -11,10 +11,29 @@ function TaskItem({
   onConcluir
 }) {
 
-  // Define o indicador visual conforme a prioridade
   const indicadorPrioridade =
     tarefa.prioridade === "Alta" ? "🔴" :
     tarefa.prioridade === "Média" ? "🟠" : "🟡"
+
+  // Obtém a data atual no horário local
+  const agora = new Date()
+
+  const hoje = [
+    agora.getFullYear(),
+    String(agora.getMonth() + 1).padStart(2, "0"),
+    String(agora.getDate()).padStart(2, "0")
+  ].join("-")
+
+  // Identifica a situação do prazo
+  const atrasada =
+    tarefa.prazo && tarefa.prazo < hoje && !tarefa.concluida
+
+  const venceHoje =
+    tarefa.prazo === hoje && !tarefa.concluida
+
+  const dataFormatada = tarefa.prazo
+    ? tarefa.prazo.split("-").reverse().join("/")
+    : "Sem prazo"
 
   return (
     <li>
@@ -41,17 +60,43 @@ function TaskItem({
         </>
       ) : (
         <>
-          {/* Modo de visualização */}
-          <span
-            style={{
-              textDecoration: tarefa.concluida ? "line-through" : "none",
-              opacity: tarefa.concluida ? 0.6 : 1
-            }}
-          >
-            {indicadorPrioridade} {tarefa.texto}
-          </span>
+          {/* Informações da tarefa */}
+          <div className="tarefa-info">
+            <span
+              style={{
+                textDecoration: tarefa.concluida ? "line-through" : "none",
+                opacity: tarefa.concluida ? 0.6 : 1
+              }}
+            >
+              {indicadorPrioridade} {tarefa.texto}
+            </span>
 
-          {/* As ações executam funções recebidas por props */}
+            <small className="tarefa-prazo">
+              📅 {dataFormatada}
+            </small>
+
+            {atrasada && (
+              <small className="prazo-atrasado">
+                Prazo vencido
+              </small>
+            )}
+
+            {venceHoje && (
+              <small className="prazo-hoje">
+                Vence hoje
+              </small>
+            )}
+
+            {tarefa.prazo && !tarefa.concluida &&
+              !atrasada && !venceHoje && (
+                <small className="prazo-valido">
+                  Dentro do prazo
+                </small>
+              )
+            }
+          </div>
+
+          {/* Ações da tarefa */}
           <button onClick={() => onExcluir(tarefa.id)}>
             ❌
           </button>

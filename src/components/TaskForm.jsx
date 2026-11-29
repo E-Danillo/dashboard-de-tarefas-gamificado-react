@@ -3,16 +3,17 @@ function TaskForm({
   formularioAberto,
   inputTexto,
   prioridade,
+  prazo,
   onTextoChange,
   onPrioridadeChange,
+  onPrazoChange,
   onAdicionar,
   onCancelar
 }) {
   return (
-    // A classe "ativada" controla a abertura e a animação do formulário
     <div className={`div_do_formulario ${formularioAberto ? "ativada" : ""}`}>
 
-      {/* Campo controlado pelo estado do App */}
+      {/* Campos controlados pelo estado do App */}
       <input
         id="input"
         type="text"
@@ -29,6 +30,18 @@ function TaskForm({
         <option>Média</option>
         <option>Baixa</option>
       </select>
+
+      {/* Prazo opcional da tarefa */}
+      <div className="campo-prazo">
+        <label htmlFor="prazo">Prazo de conclusão</label>
+
+        <input
+          id="prazo"
+          type="date"
+          value={prazo}
+          onChange={e => onPrazoChange(e.target.value)}
+        />
+      </div>
 
       <div id="botoes-formulario">
         <button id="adicionar" onClick={onAdicionar}>

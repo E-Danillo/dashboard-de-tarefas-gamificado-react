@@ -18,6 +18,7 @@ function App() {
   const [filtroPrioridade, setFiltroPrioridade] = useState("Todas")
   const [inputTexto, setInputTexto] = useState("")
   const [prioridade, setPrioridade] = useState("Alta")
+  const [prazo, setPrazo] = useState("")
   const [formularioAberto, setFormularioAberto] = useState(false)
   const [editandoId, setEditandoId] = useState(null)
   const [textoEditado, setTextoEditado] = useState("")
@@ -187,12 +188,14 @@ function App() {
       id: idTarefa,
       texto: texto,
       concluida: false,
-      prioridade: prioridade
+      prioridade: prioridade,
+      prazo: prazo
     }
 
     setListaDeTarefas([...listaDeTarefas, novaTarefa])
     setIdTarefa(idTarefa + 1)
     setInputTexto("")
+    setPrazo("")
     setFormularioAberto(false)
   }
 
@@ -310,6 +313,8 @@ function App() {
           formularioAberto={formularioAberto}
           inputTexto={inputTexto}
           prioridade={prioridade}
+          prazo={prazo}
+          onPrazoChange={setPrazo}
           onTextoChange={setInputTexto}
           onPrioridadeChange={setPrioridade}
           onAdicionar={adicionarTarefa}
