@@ -25,7 +25,7 @@ na interface e organização do código.
 
 ## Preview
 
-![Dashboard do KillTheDay](./preview.png)
+![Dashboard do KillTheDay](./dashboard-preview.png)
 
 ## Funcionalidades
 
